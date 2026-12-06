@@ -1,0 +1,39 @@
+{
+  "name": "Keuanganku — Catat Keuangan",
+  "short_name": "Keuanganku",
+  "description": "Catat pemasukan & pengeluaran harian, lihat ringkasan bulanan, export Excel.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "lang": "id",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catat transaksi",
+      "short_name": "Catat",
+      "url": "/"
+    }
+  ]
+}
