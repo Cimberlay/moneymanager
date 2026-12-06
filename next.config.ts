@@ -8,6 +8,11 @@ const nextConfig: NextConfig = {
   // (melarang new Date()/cookies di luar aturan prerender yang ketat).
   cacheComponents: false,
   partialPrefetching: false,
+  // Folder migrasi drizzle harus ikut terbundel ke serverless function
+  // agar endpoint /api/setup bisa menjalankan migrasi di produksi.
+  outputFileTracingIncludes: {
+    "/api/setup": ["./drizzle/**/*"],
+  },
   turbopack: {
     rules: {
       "*.css": {
