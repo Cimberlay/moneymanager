@@ -1,5 +1,5 @@
 import { deleteTransactionAction } from "@/lib/actions";
-import { formatIDR, formatDateID } from "@/lib/format";
+import { formatIDR } from "@/lib/format";
 
 type Tx = {
   id: number;
@@ -24,9 +24,17 @@ function dayHeader(ymd: string): string {
 export default function TransactionList({ txs }: { txs: Tx[] }) {
   if (txs.length === 0) {
     return (
-      <p className="rounded-2xl border border-dashed border-zinc-800 p-6 text-center text-sm text-zinc-500">
-        Belum ada transaksi di bulan ini.
-      </p>
+      <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-zinc-800 p-8 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-zinc-800/60 text-xl text-zinc-500">
+          📒
+        </span>
+        <p className="text-sm font-medium text-zinc-400">
+          Belum ada transaksi di bulan ini
+        </p>
+        <p className="text-xs text-zinc-600">
+          Catat transaksi pertamamu lewat form di atas
+        </p>
+      </div>
     );
   }
 
@@ -50,29 +58,33 @@ export default function TransactionList({ txs }: { txs: Tx[] }) {
         return (
           <section key={date} className="flex flex-col gap-2">
             {/* Header hari + subtotal */}
-            <div className="flex items-baseline justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2">
-              <h3 className="text-sm font-semibold capitalize text-zinc-200">
+            <div className="flex items-baseline justify-between gap-2 px-1">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
                 {dayHeader(date)}
               </h3>
-              <div className="flex shrink-0 items-baseline gap-3 text-xs tabular-nums">
+              <div className="flex shrink-0 items-baseline gap-2.5 text-xs tnum">
                 {inSum > 0 && (
-                  <span className="text-emerald-400">+{formatIDR(inSum)}</span>
+                  <span className="font-medium text-emerald-400">
+                    +{formatIDR(inSum)}
+                  </span>
                 )}
                 {outSum > 0 && (
-                  <span className="text-red-400">−{formatIDR(outSum)}</span>
+                  <span className="font-medium text-red-400">
+                    −{formatIDR(outSum)}
+                  </span>
                 )}
               </div>
             </div>
             {/* Transaksi hari itu */}
-            <ul className="flex flex-col gap-2">
+            <ul className="flex flex-col gap-1.5">
               {items.map((tx) => (
                 <li
                   key={tx.id}
-                  className="flex items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2.5"
+                  className="group flex items-center gap-3 rounded-2xl border border-zinc-800/70 bg-zinc-900/60 px-3.5 py-3 transition-colors hover:border-zinc-700 hover:bg-zinc-900"
                 >
                   <span
                     aria-hidden
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${
                       tx.type === "income"
                         ? "bg-emerald-500/15 text-emerald-400"
                         : "bg-red-500/15 text-red-400"
@@ -81,19 +93,16 @@ export default function TransactionList({ txs }: { txs: Tx[] }) {
                     {tx.type === "income" ? "↓" : "↑"}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-medium text-zinc-100">
+                    <p className="truncate text-sm font-semibold text-zinc-100">
                       {tx.categoryName ?? "Tanpa kategori"}
-                      <span className="ml-2 text-xs font-normal text-zinc-500">
-                        {tx.walletName}
-                      </span>
                     </p>
                     <p className="truncate text-xs text-zinc-500">
-                      {formatDateID(tx.occurredAt)}
-                      {tx.note ? ` — ${tx.note}` : ""}
+                      {tx.walletName}
+                      {tx.note ? ` · ${tx.note}` : ""}
                     </p>
                   </div>
                   <span
-                    className={`shrink-0 text-sm font-semibold tabular-nums ${
+                    className={`tnum shrink-0 text-sm font-bold ${
                       tx.type === "income" ? "text-emerald-400" : "text-red-400"
                     }`}
                   >
@@ -105,9 +114,9 @@ export default function TransactionList({ txs }: { txs: Tx[] }) {
                     <button
                       type="submit"
                       title="Hapus transaksi"
-                      className="rounded-lg px-2 py-1 text-xs text-zinc-600 transition-colors hover:bg-red-500/10 hover:text-red-400"
+                      className="rounded-lg px-2 py-1 text-xs text-zinc-700 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-400 focus:opacity-100 group-hover:opacity-100"
                     >
-                      Hapus
+                      ✕
                     </button>
                   </form>
                 </li>

@@ -6,8 +6,7 @@ import type { Wallet, Category } from "@/lib/db/schema";
 
 /**
  * Form tambah transaksi. Setelah sukses, field di-reset via
- * form.reset() (sinkronisasi DOM — bukan setState) sehingga lolos
- * aturan react-hooks/set-state-in-effect.
+ * form.reset() (sinkronisasi DOM — bukan setState).
  */
 export default function QuickAddForm({
   wallets,
@@ -36,14 +35,19 @@ export default function QuickAddForm({
 
   return (
     <form ref={formRef} action={formAction} className="flex flex-col gap-3">
-      {/* Toggle tipe */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl bg-zinc-800/60 p-1">
+      {/* Toggle tipe: segmented control */}
+      <div
+        role="tablist"
+        className="grid grid-cols-2 gap-1 rounded-xl bg-zinc-800/70 p-1"
+      >
         <button
           type="button"
+          role="tab"
+          aria-selected={type === "expense"}
           onClick={() => setType("expense")}
-          className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+          className={`rounded-lg px-3 py-2 text-sm font-medium transition-all ${
             type === "expense"
-              ? "bg-red-500/20 text-red-300"
+              ? "bg-red-500/20 text-red-300 shadow-inner"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -51,10 +55,12 @@ export default function QuickAddForm({
         </button>
         <button
           type="button"
+          role="tab"
+          aria-selected={type === "income"}
           onClick={() => setType("income")}
-          className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+          className={`rounded-lg px-3 py-2 text-sm font-medium transition-all ${
             type === "income"
-              ? "bg-emerald-500/20 text-emerald-300"
+              ? "bg-emerald-500/20 text-emerald-300 shadow-inner"
               : "text-zinc-400 hover:text-zinc-200"
           }`}
         >
@@ -63,36 +69,35 @@ export default function QuickAddForm({
       </div>
       <input type="hidden" name="type" value={type} />
 
+      {/* Nominal: input besar dengan prefix Rp */}
+      <div className="flex items-center gap-2 rounded-xl border border-zinc-700/80 bg-zinc-800/60 px-3.5 focus-within:border-emerald-500/60">
+        <span className="text-sm font-semibold text-zinc-500">Rp</span>
+        <input
+          name="amount"
+          inputMode="numeric"
+          placeholder="0"
+          required
+          className="tnum h-12 w-full bg-transparent text-xl font-bold text-zinc-50 outline-none placeholder:text-zinc-600"
+        />
+      </div>
+
       <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5 text-sm">
-          Nominal (Rp)
-          <input
-            name="amount"
-            inputMode="numeric"
-            placeholder="25000"
-            required
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 tabular-nums outline-none placeholder:text-zinc-600 focus:border-zinc-500"
-          />
-        </label>
-        <label className="flex flex-col gap-1.5 text-sm">
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
           Tanggal
           <input
             type="date"
             name="occurredAt"
             defaultValue={defaultDate}
             required
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 outline-none focus:border-zinc-500"
+            className="rounded-xl border border-zinc-700/80 bg-zinc-800/60 px-3 py-2.5 text-sm text-zinc-200 outline-none focus:border-emerald-500/60"
           />
         </label>
-      </div>
-
-      <div className="grid grid-cols-2 gap-3">
-        <label className="flex flex-col gap-1.5 text-sm">
+        <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
           Dompet
           <select
             name="walletId"
             required
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 outline-none focus:border-zinc-500"
+            className="rounded-xl border border-zinc-700/80 bg-zinc-800/60 px-3 py-2.5 text-sm text-zinc-200 outline-none focus:border-emerald-500/60"
           >
             {wallets.map((w) => (
               <option key={w.id} value={w.id}>
@@ -101,38 +106,47 @@ export default function QuickAddForm({
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1.5 text-sm">
-          Kategori
-          <select
-            name="categoryId"
-            className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 outline-none focus:border-zinc-500"
-          >
-            <option value="">— tanpa kategori —</option>
-            {cats.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
       </div>
 
-      <label className="flex flex-col gap-1.5 text-sm">
+      <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
+        Kategori
+        <select
+          name="categoryId"
+          className="rounded-xl border border-zinc-700/80 bg-zinc-800/60 px-3 py-2.5 text-sm text-zinc-200 outline-none focus:border-emerald-500/60"
+        >
+          <option value="">— tanpa kategori —</option>
+          {cats.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label className="flex flex-col gap-1.5 text-xs text-zinc-400">
         Catatan (opsional)
         <input
           name="note"
           placeholder="mis. nasi goreng bu Astuti"
-          className="rounded-lg border border-zinc-700 bg-zinc-800 px-3 py-2 outline-none placeholder:text-zinc-600 focus:border-zinc-500"
+          className="rounded-xl border border-zinc-700/80 bg-zinc-800/60 px-3 py-2.5 text-sm text-zinc-200 outline-none placeholder:text-zinc-600 focus:border-emerald-500/60"
         />
       </label>
 
-      {state?.error && <p className="text-sm text-red-400">{state.error}</p>}
-      {state?.ok && <p className="text-sm text-emerald-400">Tersimpan ✓</p>}
+      {state?.error && (
+        <p className="rounded-xl bg-red-500/10 px-3 py-2 text-sm text-red-400">
+          {state.error}
+        </p>
+      )}
+      {state?.ok && (
+        <p className="rounded-xl bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-300">
+          Tersimpan ✓
+        </p>
+      )}
 
       <button
         type="submit"
         disabled={pending}
-        className="rounded-lg bg-zinc-100 px-4 py-2.5 font-semibold text-zinc-950 transition-colors hover:bg-white disabled:opacity-50"
+        className="h-12 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-bold text-zinc-950 shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-400 active:scale-[0.99] disabled:opacity-50"
       >
         {pending ? "Menyimpan…" : "Simpan"}
       </button>

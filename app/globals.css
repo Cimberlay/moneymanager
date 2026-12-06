@@ -7,10 +7,32 @@
 
 body {
   font-family: var(--font-sans);
+  background-color: #09090b;
+  /* ambient glow emerald lembut — fokus visual ke atas */
+  background-image: radial-gradient(
+    1200px 500px at 50% -180px,
+    rgba(16, 185, 129, 0.09),
+    transparent 60%
+  );
+  background-repeat: no-repeat;
 }
 
 input,
 select,
 textarea {
   color-scheme: dark;
+}
+
+/* angka selalu tabular supaya kolom stabil */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
